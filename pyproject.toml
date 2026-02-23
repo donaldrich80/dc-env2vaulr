@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dc-env2vaulr"
+version = "0.1.0"
+description = "Scan docker-compose files via SSH and export environment variables to OpenBao"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "paramiko>=3.4.0",
+    "pyyaml>=6.0.1",
+    "hvac>=2.1.0",
+    "textual>=0.47.0",
+    "click>=8.1.7",
+    "python-dotenv>=1.0.0",
+    "pydantic-settings>=2.2.0",
+    "rich>=13.7.0",
+]
+
+[project.scripts]
+dc-env2vaulr = "dc_env2vaulr.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["dc_env2vaulr"]
